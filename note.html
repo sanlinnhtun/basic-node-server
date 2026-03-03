@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note</title>
+  </head>
+  <body>
+    <h1>Note Detail</h1>
+    <div id="display"></div>
+
+    <script>
+      // ****************************
+      const params = new URLSearchParams(window.location.search);
+      const title = params.get('title');
+      const content = params.get('content');
+
+      if (title) {
+        document.getElementById('display').innerHTML = `
+        <h3>Title: ${decodeURIComponent(title)}</h3>
+        <p>${decodeURIComponent(content)}</p>
+      `;
+      }
+      // ****************************
+    </script>
+    <br />
+    <a href="/">Back to Home</a>
+  </body>
+</html>
